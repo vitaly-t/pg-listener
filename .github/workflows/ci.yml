@@ -12,15 +12,15 @@ jobs:
     strategy:
       matrix:
         include:
-          - name: PG-12 + Node-16
+          - name: PG-12 + Node-18
             POSTGRES_IMAGE: postgres:12
-            NODE_VERSION: 16
+            NODE_VERSION: 18
           - name: PG-17 + Node-24
             POSTGRES_IMAGE: postgres:17
             NODE_VERSION: 24
-          - name: PG-18 + Node-24
+          - name: PG-18 + Node-26
             POSTGRES_IMAGE: postgres:18
-            NODE_VERSION: 24
+            NODE_VERSION: 26
       fail-fast: false
     name: ${{ matrix.name }}
     timeout-minutes: 15
@@ -41,13 +41,13 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
       - name: Use Node.js ${{ matrix.NODE_VERSION }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.NODE_VERSION }}
       - name: Cache Node.js modules
-        uses: actions/cache@v3
+        uses: actions/cache@v5
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-${{ matrix.NODE_VERSION }}-${{ hashFiles('**/package-lock.json') }}
